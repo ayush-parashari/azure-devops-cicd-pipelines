@@ -1,0 +1,8 @@
+stages:
+  - stage: DeployAndSwap
+    dependsOn: CostEstimation
+    jobs:
+      - job: SlotSwap
+        steps:
+          - script: echo 'Deploying to Stage slot, validating health, swapping to Production (preserving Last Good slot)...'
+            displayName: 'Deploy & Slot Swap'

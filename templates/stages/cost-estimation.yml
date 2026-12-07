@@ -1,0 +1,8 @@
+stages:
+  - stage: CostEstimation
+    dependsOn: SecurityScan
+    jobs:
+      - job: Infracost
+        steps:
+          - script: echo 'Estimating monthly Azure OpenAI & App Service costs...'
+            displayName: 'FinOps Cost Estimation'

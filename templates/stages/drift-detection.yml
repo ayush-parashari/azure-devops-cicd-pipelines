@@ -1,0 +1,8 @@
+stages:
+  - stage: DriftDetection
+    dependsOn: DeployAndSwap
+    jobs:
+      - job: TerraformPlanDrift
+        steps:
+          - script: terraform plan -detailed-exitcode
+            displayName: 'Detect Infrastructure Drift'

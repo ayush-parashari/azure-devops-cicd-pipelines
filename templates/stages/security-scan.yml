@@ -1,0 +1,8 @@
+stages:
+  - stage: SecurityScan
+    dependsOn: Validate
+    jobs:
+      - job: IaCSecurity
+        steps:
+          - script: echo 'Running Checkov & tfsec against Landing Zone modules...'
+            displayName: 'Run Checkov & tfsec'

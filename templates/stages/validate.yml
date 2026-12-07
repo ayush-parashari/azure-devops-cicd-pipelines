@@ -1,0 +1,7 @@
+stages:
+  - stage: Validate
+    jobs:
+      - job: TerraformValidate
+        steps:
+          - script: terraform fmt -check -recursive && terraform validate
+            displayName: 'Terraform Format & Validate'
